@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FDF6EC" />
+  <meta name="description" content="El Arte de Hablar: app interactiva para estimulación del lenguaje infantil. Mira, escucha y repite." />
+  <title>El Arte de Hablar · Mira, escucha y repite</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🗣️%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Fuente opcional: se carga sin bloquear el render; si no hay red se usa la fuente del sistema -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <main class="app">
+
+    <!-- ============ 1. PANTALLA INICIAL ============ -->
+    <section id="screen-start" class="screen screen--start" aria-labelledby="app-title">
+      <header class="hero">
+        <div class="hero__logo" aria-hidden="true">🗣️</div>
+        <h1 id="app-title" class="hero__title">El Arte de Hablar</h1>
+        <p class="hero__subtitle">Mira, escucha y repite</p>
+      </header>
+
+      <div class="panel">
+        <h2 class="panel__title">Elige un nivel</h2>
+        <div id="level-list" class="level-list" role="radiogroup" aria-label="Niveles"></div>
+        <p id="best-score" class="best" aria-live="polite"></p>
+      </div>
+
+      <button id="btn-start" class="btn btn--sun btn--xl" type="button">
+        <span aria-hidden="true">▶️</span> EMPEZAR
+      </button>
+
+      <details class="settings">
+        <summary class="settings__summary">⚙️ Ajustes</summary>
+        <div class="settings__body">
+          <label class="field">
+            <span class="field__label">Voz que lee las palabras</span>
+            <select id="voice-select" class="field__select">
+              <option value="">Automática (español)</option>
+            </select>
+          </label>
+          <label class="field field--row">
+            <span class="field__label">🎵 Música de fondo</span>
+            <input id="music-setting" type="checkbox" class="switch" />
+          </label>
+          <p id="support-hint" class="settings__hint"></p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ 2. PANTALLA DE JUEGO ============ -->
+    <section id="screen-game" class="screen screen--game" hidden>
+      <header class="hud">
+        <button id="btn-home" class="btn btn--ghost btn--round" type="button" aria-label="Salir al inicio" title="Salir">🏠</button>
+        <div id="hud-level" class="hud__level">Nivel 1 · Animales</div>
+        <div class="hud__points" aria-label="Puntos" aria-live="polite">
+          <span aria-hidden="true">⭐</span> <span id="points-value">0</span>
+          <span id="points-pop" class="points-pop" aria-hidden="true"></span>
+        </div>
+        <button id="btn-music" class="btn btn--ghost btn--round" type="button" aria-pressed="false" aria-label="Música de fondo" title="Música">🎵</button>
+      </header>
+
+      <div class="progress" aria-label="Progreso">
+        <div class="progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-bar">
+          <div id="progress-fill" class="progress__fill"></div>
+        </div>
+        <div id="progress-text" class="progress__text">1 / 5</div>
+      </div>
+
+      <article id="animal-card" class="animal-card">
+        <div id="bubble" class="bubble" hidden></div>
+        <div id="animal-emoji" class="animal-card__emoji" aria-hidden="true">🐶</div>
+        <h2 id="animal-name" class="animal-card__name">PERRO</h2>
+        <div id="syllables" class="syllables" aria-label="Sílabas (toca para escuchar)"></div>
+        <div id="stars" class="stars" aria-label="Estrellas de esta palabra">
+          <span class="star" title="Escuchaste la palabra">★</span>
+          <span class="star" title="Grabaste tu voz">★</span>
+          <span class="star" title="¡Se escuchó tu voz!">★</span>
+        </div>
+      </article>
+
+      <div class="actions">
+        <div class="actions__row">
+          <button id="btn-listen" class="btn btn--sky btn--grow" type="button">
+            <span aria-hidden="true">🔊</span> ESCUCHAR
+          </button>
+          <button id="btn-slow" class="btn btn--sky btn--round" type="button" aria-label="Escuchar despacio" title="Escuchar despacio">🐢</button>
+        </div>
+        <button id="btn-animal-sound" class="btn btn--mint" type="button">
+          <span aria-hidden="true">🐾</span> SONIDO DEL ANIMAL
+        </button>
+        <button id="btn-record" class="btn btn--coral btn--xl" type="button">
+          <span aria-hidden="true">🎤</span> <span id="record-label">GRABAR MI VOZ</span>
+        </button>
+        <button id="btn-playback" class="btn btn--lilac" type="button" hidden>
+          <span aria-hidden="true">▶️</span> ESCUCHAR MI VOZ
+        </button>
+      </div>
+
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+      <button id="btn-next" class="btn btn--sun btn--xl" type="button" hidden>
+        <span id="next-label">SIGUIENTE</span> <span aria-hidden="true">➡️</span>
+      </button>
+      <button id="btn-skip" class="link" type="button">Saltar esta palabra</button>
+    </section>
+
+    <!-- ============ 3. PANTALLA DE FIN ============ -->
+    <section id="screen-end" class="screen screen--end end" hidden aria-labelledby="end-title">
+      <div class="hero__logo" aria-hidden="true">🎉</div>
+      <h2 id="end-title" class="end__title">¡Terminaste!</h2>
+      <div id="end-stars" class="big-stars" aria-label="Estrellas conseguidas">
+        <span class="big-star">★</span>
+        <span class="big-star">★</span>
+        <span class="big-star">★</span>
+      </div>
+      <p id="end-message" class="end__message">¡Muy bien hecho!</p>
+      <p class="end__points">Puntos: <strong id="end-points">0</strong></p>
+      <p id="end-record" class="end__record" hidden>🏆 ¡Nuevo récord!</p>
+      <ul id="end-summary" class="summary" aria-label="Resumen de palabras"></ul>
+      <div class="actions">
+        <button id="btn-replay" class="btn btn--sun btn--xl" type="button">
+          <span aria-hidden="true">🔁</span> VOLVER A JUGAR
+        </button>
+        <button id="btn-change-level" class="btn btn--sky" type="button">
+          <span aria-hidden="true">🗂️</span> CAMBIAR NIVEL
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Overlay de grabación -->
+  <div id="record-overlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="record-prompt">
+    <div class="overlay__card">
+      <div id="record-emoji" class="overlay__emoji" aria-hidden="true">🐶</div>
+      <p id="record-prompt" class="overlay__prompt">Preparando el micrófono…</p>
+      <div id="mic-box" class="mic is-waiting">
+        <div id="mic-halo" class="mic__halo"></div>
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring__bg" cx="60" cy="60" r="52"></circle>
+          <circle id="ring-fg" class="ring__fg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="mic__icon" aria-hidden="true">🎤</div>
+      </div>
+      <p id="record-hint" class="overlay__hint">Un momento…</p>
+    </div>
+  </div>
+
+  <!-- Confirmar salida -->
+  <div id="confirm-exit" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="overlay__card overlay__card--small">
+      <p id="confirm-title" class="overlay__prompt">¿Salir del juego?</p>
+      <p class="overlay__hint">Se perderá el progreso de esta partida.</p>
+      <div class="actions__row actions__row--full">
+        <button id="btn-exit-no" class="btn btn--mint btn--grow" type="button">Seguir jugando</button>
+        <button id="btn-exit-yes" class="btn btn--ghost btn--grow" type="button">Salir</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="player" hidden></audio>
+
+  <noscript>
+    <p class="noscript">Esta app necesita JavaScript para funcionar. Actívalo en tu navegador.</p>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/recorder.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

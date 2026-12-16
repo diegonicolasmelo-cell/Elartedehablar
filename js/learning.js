@@ -55,7 +55,7 @@
     }
     if (mode === 'numbers') {
       const n = index + 1;
-      const distractors = [n - 1, n + 1, n + 2].filter(v => v >= 1 && v <= 5 && v !== n);
+      const distractors = [n - 1, n + 1, n - 2, n + 2].filter(v => v >= 1 && v <= 5 && v !== n);
       const nums = shuffled([n, ...distractors.slice(0, 2)]);
       return { instruction: 'Cuenta los barcos. ¿Cuántos hay?',
         prompt: '¿Cuántos barcos hay?', visual: Array(n).fill('⛵').join(' '),

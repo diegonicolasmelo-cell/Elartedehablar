@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/learning.css" />
 </head>
 <body>
   <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
@@ -36,6 +37,12 @@
       <button id="btn-start" class="btn btn--sun btn--xl" type="button">
         <span aria-hidden="true">▶️</span> EMPEZAR
       </button>
+
+      <div class="learning-menu" aria-label="Juegos para explorar">
+        <button type="button" data-learning-game="vowels">🔤 Vocales</button>
+        <button type="button" data-learning-game="numbers">🔢 Números</button>
+        <button type="button" data-learning-game="words">🖼️ Palabras</button>
+      </div>
 
       <details class="settings">
         <summary class="settings__summary">⚙️ Ajustes</summary>
@@ -112,6 +119,18 @@
       <button id="btn-skip" class="link" type="button">Saltar esta palabra</button>
     </section>
 
+    <section id="learning-screen" class="screen" hidden aria-labelledby="learning-title">
+      <div class="learning-panel">
+        <div class="learning-top"><button id="learning-home" type="button" aria-label="Volver al inicio">🏠</button><span id="learning-counter" class="learning-counter"></span></div>
+        <h2 id="learning-title"></h2>
+        <p id="learning-prompt" class="learning-prompt"></p>
+        <div id="learning-visual" class="learning-visual" aria-live="polite"></div>
+        <div id="learning-choices" class="learning-choices" role="group" aria-label="Elige una respuesta"></div>
+        <p id="learning-feedback" class="learning-feedback" role="status" aria-live="polite"></p>
+        <div class="learning-controls"><button id="learning-listen" type="button">🔊 Escuchar otra vez</button><button id="learning-next" type="button" hidden>Siguiente ➡️</button><button id="learning-replay" type="button" hidden>🔁 Volver a jugar</button></div>
+      </div>
+    </section>
+
     <!-- ============ 3. PANTALLA DE FIN ============ -->
     <section id="screen-end" class="screen screen--end end" hidden aria-labelledby="end-title">
       <div class="hero__logo" aria-hidden="true">🎉</div>
@@ -178,5 +197,6 @@
   <script src="js/recorder.js"></script>
   <script src="js/confetti.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/learning.js"></script>
 </body>
 </html>

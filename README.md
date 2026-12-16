@@ -2,7 +2,7 @@
 
 App web interactiva para **estimulación del lenguaje infantil**. El niño ve un animal, escucha cómo se pronuncia su nombre, lo repite grabando su voz y recibe un refuerzo positivo. Pensada para niños en edad preescolar/escolar con dificultades del lenguaje.
 
-> Estado actual: **Nivel 1 · Animales** con 5 palabras (Perro, Gato, Pájaro, Pez, Caballo). Los niveles 2 (Colores) y 3 (Objetos) aparecen bloqueados y están preparados en la estructura de datos.
+> Estado actual: **Animales** con 5 palabras y tres juegos breves: **Vocales**, **Números (1 a 5)** y **Palabras**. Colores y Objetos siguen preparados como futuros niveles.
 
 ## Cómo usarla
 
@@ -19,6 +19,16 @@ No necesita instalación ni servidor: es HTML, CSS y JavaScript sin dependencias
   Los navegadores solo permiten el micrófono en `localhost` o en páginas `https://`. GitHub Pages, Netlify o Vercel funcionan sin configuración.
 
 Funciona en móvil y escritorio. Probada en Chrome/Edge y Safari.
+
+## Juegos breves
+
+Desde la pantalla inicial se accede a tres actividades sin lectura previa ni cuenta:
+
+- **Vocales:** escucha una vocal y tócala entre las cinco opciones; muestra un ejemplo visual (A de avión, E de estrella, I de isla, O de oso y U de uva).
+- **Números:** cuenta barcos y escoge el número del 1 al 5 entre tres opciones.
+- **Palabras:** escucha una palabra y escoge entre tres dibujos (barco, gato, luna, perro, pelota y sol).
+
+Cada actividad ofrece **Escuchar otra vez**, permite reintentar las respuestas y da una pista visual después de dos intentos. Al terminar, **Volver a jugar** reinicia las rondas. Los juegos usan la voz del navegador y los sonidos que ya existen en la app. Los emoji pueden variar según el dispositivo.
 
 ## Flujo de juego
 
@@ -69,6 +79,8 @@ js/speech.js      Web Speech API: lectura de palabras y elección de voz
 js/recorder.js    Grabación con MediaRecorder y medidor de nivel
 js/confetti.js    Confeti en canvas
 js/app.js         Lógica de pantallas, flujo de juego, puntos y estrellas
+js/learning.js    Actividades de vocales, conteo y palabras
+css/learning.css  Estilos de las nuevas actividades
 ```
 
 ## Añadir palabras o niveles
